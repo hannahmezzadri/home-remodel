@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk through the remodel</title>
+<meta name="description" content="A 3D walkthrough of a home remodel, at eye level."><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2b36;--paper:#fffdf8;--blue:#2f5876;--line:#d9d3c6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#bcd4e4;color:var(--ink);font:500 16px/1.4 Barlow,"Segoe UI",sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #e39a3b;outline-offset:2px}
+#place{position:fixed;top:12px;left:12px;background:var(--paper);padding:7px 14px 8px;border-radius:10px;font-weight:600;font-size:18px;line-height:1.15;pointer-events:none;max-width:62vw}#place small{display:block;font-weight:500;font-size:14px;color:#5a6771}
+#bar{position:fixed;right:12px;bottom:18px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+#bar button,.go{background:var(--paper);min-height:48px;padding:0 18px;border-radius:24px;font-weight:600}#bar #tour,.go{background:var(--blue);color:#fff}
+#stick{position:fixed;left:18px;bottom:18px;width:124px;height:124px;border-radius:50%;background:rgba(255,253,248,.42);border:2px solid rgba(255,253,248,.85);touch-action:none}
+#stick i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:var(--paper);box-shadow:0 1px 6px rgba(20,35,50,.35)}
+#say{position:fixed;left:12px;right:12px;top:78px;margin:auto;max-width:520px;background:var(--paper);border-radius:12px;padding:12px 16px;display:none}#say p{margin:0}#say div{display:flex;gap:18px;margin-top:4px}#say button{background:none;padding:0;min-height:44px;font-weight:600;color:var(--blue)}
+#hint{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(24,38,50,.84);color:#fff;border-radius:12px;padding:14px 18px;width:min(290px,80vw);text-align:center;pointer-events:none;transition:opacity .4s}
+#fade{position:fixed;inset:0;background:#efe9dd;pointer-events:none;opacity:0;transition:opacity .22s}
+#load{position:fixed;inset:0;background:var(--blue);color:#fff;display:grid;place-content:center;text-align:center;padding:24px;font-size:18px;z-index:5}#load b{display:block;font-size:32px;line-height:1.1;font-weight:600;margin-bottom:8px}
+#sheet{position:fixed;inset:0;background:var(--paper);display:none;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 30px;z-index:3}
+#sheet>*{max-width:640px;margin-inline:auto}#sheet header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;line-height:1.1;margin:0;font-weight:600}h2{font-size:19px;margin:22px auto 6px;font-weight:600}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px auto}#tabs button{flex:1 1 30%;min-height:44px;border-radius:10px;background:#ece7db;font-weight:600;padding:0 4px;font-size:15px}#tabs [aria-pressed=true]{background:var(--blue);color:#fff}
+#plan{display:block;width:100%;height:auto;max-height:62vh}#plan text{font:600 1.35px Barlow,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}#plan .r{stroke:#40535f;stroke-width:.22}#plan .t{cursor:pointer}#plan.yard{border-radius:10px}#plan.yard text{font-size:2.6px;fill:#fff}#plan.yard text.q{fill:#40535f}#plan [data-lawn]{cursor:pointer}
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:15px;margin-top:10px}.key i{display:inline-block;width:18px;height:14px;border:1px solid #40535f;margin-right:7px;vertical-align:-1px}
+#sheet ul{padding-left:20px;margin-top:0}#sheet li{margin-bottom:6px}a{color:var(--blue)}
+@media(max-height:460px){#say{top:12px;left:200px;right:150px}#hint{top:50%}#stick{width:108px;height:108px}#stick i{left:27px;top:27px}}
+@media(prefers-reduced-motion:reduce){#fade,#hint{transition:none}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D view of the house. Use the arrow keys to walk and turn."></canvas>
+<div id="place" aria-live="polite">Kitchen<small>First floor</small></div>
+<div id="hint">Tap the floor to walk there.<br>Drag to look around.</div>
+<div id="say"><p></p><div><button id="next">Next room</button><button id="stop">Stop tour</button></div></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="bar"><button id="tour">Guided tour</button><button id="map">Rooms</button></div>
+<div id="fade"></div>
+<div id="sheet" role="dialog" aria-label="Rooms"><header><h1>Rooms</h1><button class="go" id="close">Close</button></header>
+<div id="tabs"></div><svg id="plan" role="img" aria-label="Floor plan. Tap a room to go there."></svg>
+<div class="key"><span><i style="background:#cfe2ee"></i>New or enlarged</span><span><i style="background:#f1ecdf"></i>Existing</span><span><i style="background:#d8602f;border-radius:50%;width:14px"></i>You are here</span></div>
+<h2>What is a guess</h2><ul>
+<li>Room sizes are approximate until you send measurements.</li>
+<li>Ceilings are set at 8 ft on both main floors, 7 ft in the basement and 8.5 ft in the garage and mudroom. I don't have the real heights.</li>
+<li>The garage is drawn 2.5 ft lower than the house. Measure that drop, since it sets the number of steps.</li>
+<li>The yard behind the mudroom is drawn 1 ft lower than the mudroom floor, which gives two stone steps. Measure that too.</li>
+<li>Paint colors come from your Benjamin Moore and Sherwin-Williams list, though a screen can only come close to real paint. The hall bath and laundry room aren't on the list, so they stay Simply White. The fireplace mantel is drawn from your photo, with sizes estimated from it, and honed black soapstone in place of the painted brick. The first and second floors are drawn as red oak with a medium brown stain. The basement floor is a stand-in, drawn as wood-look vinyl plank. The basement beams and the boxed run for the steam pipes show the idea, not real sizes. Marble veins are only a pattern, since every slab is different. Cabinets, bathroom fittings and furniture are placeholders.</li>
+<li>The main bedroom door is drawn beside the stairs. The gap on the floor plan is too narrow for a full-size door.</li>
+<li>The front of the house follows your photo and the front yard depth is measured. The sizes and exact spots of the trees, plants and fence are guesses.</li>
+<li>Sunlight is only for looks. It doesn't follow your real compass direction.</li></ul></div>
+<div id="load"><div><b>Walk through the remodel</b><span>Building the house…</span></div></div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+<script>setTimeout(()=>{if(!window.walk){const s=document.querySelector('#load span');if(s)s.textContent='This is taking a while. Check your connection, then reload the page.'}},15000)</script>
+</body></html>
