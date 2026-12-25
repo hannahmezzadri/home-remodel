@@ -67,7 +67,7 @@ export async function build(scene, baking) {
   // any three.js shape placed at x, y, height
   function shape(l, g, color, x, y, h, room, rot, glow, mat = 'plain') {
     if (mat === 'plain') mat = color === IN || color === TRIM ? 'trim' : guess(color) || mat; const b = bucket(mat, l, room ? 0 : 1), s = b.p.length / 3, m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...(rot || [0, 0, 0]))).setPosition(x, h, y), p = g.attributes.position, n = g.attributes.normal; col.set(color);
-    const sz = finishes[mat]?.size || 1, sx = sz[0] || sz, sy = sz[1] || sz;
+    const sz = finishes[mat].size, sx = sz[0] || sz, sy = sz[1] || sz;
     for (let i = 0; i < p.count; i++) {
       v.fromBufferAttribute(p, i).applyMatrix4(m); b.p.push(v.x, v.y, v.z); const P = [v.x, v.z, v.y];
       v.fromBufferAttribute(n, i).transformDirection(m); b.n.push(v.x, v.y, v.z); const ax = Math.abs(v.x), ay = Math.abs(v.y), az = Math.abs(v.z); ay > ax && ay > az ? b.u.push(P[0] / sx, P[1] / sy) : ax > az ? b.u.push(P[1] / sx, P[2] / sy) : b.u.push(P[0] / sx, P[2] / sy); // patterned finishes wrap from the nearest side
