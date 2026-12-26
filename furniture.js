@@ -254,19 +254,20 @@ export function furnish({ box, shape, solid, quad, card, roomAt, THREE, mirrors 
     p(.1, m1 - m0 - .52, s + .2, t - .2, '#1f2124', .02); p(m1 - m0 - .42, m1 - m0 - .08, s + .16, t - .16, '#2b2e31', .02); p(m1 - m0 - .38, m1 - m0 - .12, t - .42, t - .28, '#9fd3c4', .03); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) p(m1 - m0 - .37 + j * .09, m1 - m0 - .31 + j * .09, s + .24 + i * .13, s + .31 + i * .13, '#8e9396', .03); rod(CHROME, x1 + .14, m0 + .5, s + .22, x1 + .14, m0 + .5, t - .22, .035); }
   cabC = W;
   // island, running front to back beside the left cabinets: stools on the right, pendants over the middle
-  { const { x0, y0, x1, y1 } = island, len0 = island.y1 - island.y0, bx = x1 - 1, n = Math.round(len0 / 2), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, len = y1 - y0;
+  { const { x0, y0, x1, y1, knee } = island, e1 = y1 - knee, len0 = island.y1 - island.y0, bx = x1 - 1, n = Math.round(len0 / 2), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, len = y1 - y0;
 const OAK = { mat: 'oakstain', skip: '' };
-    b('#f2ebe6', x0 + .1, y0 + .3, .3, bx, y1 - .3, g0, OAK); b('#3a2a20', x0 + .25, y0 + .4, 0, bx - .1, y1 - .4, .3);
-    const m3 = 3, w = (len - .6) / m3; for (let i = 0; i < m3; i++) { const a = y0 + .3 + w * i; // three banks of two deep drawers facing the stove; matching panels behind the stools
+    b('#f2ebe6', x0 + .1, y0 + .3, .3, bx, e1, g0, OAK); b('#3a2a20', x0 + .25, y0 + .4, 0, bx - .1, e1 - .1, .3);
+    const m3 = 3, w = (e1 - y0 - .3) / m3; for (let i = 0; i < m3; i++) { const a = y0 + .3 + w * i; // three banks of two deep drawers facing the stove; matching panels behind the stools
       for (const [h0, h1] of [[.42, 1.6], [1.68, 2.88]]) { cabFront('#fff', 'x-', x0 + .1, a + .03, a + w - .03, h0, h1, { pull: 'h', mat: 'oakstain' }); } cabFront('#fff', 'x+', bx, a + .03, a + w - .03, .42, 2.88, { mat: 'oakstain' }); }
     b('#fff', x0, y0, g0, x1, y1, g1 + .03, { mat: 'marble', skip: '', seg: 1.5 }); hit(x0, y0, x1, y1);
-    for (const y of [y0 + .32, y1 - .32]) { const x = x1 - .32, C = '#6e4129'; b(C, x - .2, y - .2, 2.35, x + .2, y + .2, g0); cyl(C, x, y, 2.27, 2.35, .19); cyl(C, x, y, 2.18, 2.27, .14); cyl(C, x, y, .5, 2.18, .1, .18, 20); cyl(C, x, y, .4, .5, .16); cyl(C, x, y, 0, .4, .1, .14); } // turned legs under the overhang
-    outlet('y', y0 + .3, -1, (x0 + bx) / 2, 2.4, 1); outlet('y', y1 - .3, 1, (x0 + bx) / 2, 2.4, 1); outlet('x', bx + .018, 1, my, 2.4, 1); // one on each end of the island and one on the stool side
+    for (const [x, y] of [[x1 - .32, y0 + .32], [x1 - .32, y1 - .32], [x0 + .32, y1 - .32]]) { const C = '#6e4129'; b(C, x - .2, y - .2, 2.35, x + .2, y + .2, g0); cyl(C, x, y, 2.27, 2.35, .19); cyl(C, x, y, 2.18, 2.27, .14); cyl(C, x, y, .5, 2.18, .1, .18, 20); cyl(C, x, y, .4, .5, .16); cyl(C, x, y, 0, .4, .1, .14); } // turned legs under the overhang
+    outlet('y', y0 + .3, -1, (x0 + bx) / 2, 2.4, 1); outlet('y', e1, 1, (x0 + bx) / 2, 2.4, 1); outlet('x', bx + .018, 1, (y0 + e1) / 2, 2.4, 1); // one on each end of the island and one on the stool side
     // flowers in the middle; the small fruit bowl sits by the cookbooks, beside the sink
     vase(mx, my - .2, 3.16);
 { const x0 = 13, y0 = -8.55; cyl('#e9e3d6', x0, y0, g1, g1 + .17, .24, .4, 28); for (const [x, y, c] of [[-.14, -.07, '#d9893f'], [.14, .06, '#c9b23f'], [.02, -.2, '#b9502f'], [-.04, .15, '#d9893f']]) ball(c, x0 + x, y0 + y, g1 + .24, .135); ball('#c9b23f', x0 + .01, y0 - .02, g1 + .42, .125); }
-    for (let s = 0, m = Math.round(len / 2.4); s < m; s++) { const x = x1 + .75, y = my - (m - 1) + 2 * s; soft(WOOD, x - .5, y - .7, 2.05, x + .5, y + .7, 2.2, .06, 'wood'); // rectangular seat, 12 by 17 in
-      const L = (i, j, h) => [x + i * (.52 - .12 * h / 2.05), y + j * (.68 - .12 * h / 2.05), h]; for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) rod(DARK, ...L(i, j, 2.06), ...L(i, j, 0), .055); for (const i of [-1, 1]) { rod(DARK, ...L(i, -1, .75), ...L(i, 1, .75), .035); rod(DARK, ...L(-1, i, 1), ...L(1, i, 1), .035); } hit(x1, y - .45, x1 + 1.25, y + .45); }
+    const stool = (x, y, end) => { const at = (i, j) => end ? [x + j, y + i] : [x + i, y + j], L = (i, j, h) => [...at(i * (.52 - .12 * h / 2.05), j * (.68 - .12 * h / 2.05)), h], [sx, sy] = end ? [.7, .5] : [.5, .7]; soft(WOOD, x - sx, y - sy, 2.05, x + sx, y + sy, 2.2, .06, 'wood'); // rectangular seat, 12 by 17 in
+      for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) rod(DARK, ...L(i, j, 2.06), ...L(i, j, 0), .055); for (const i of [-1, 1]) { rod(DARK, ...L(i, -1, .75), ...L(i, 1, .75), .035); rod(DARK, ...L(-1, i, 1), ...L(1, i, 1), .035); } end ? hit(x - .45, y1, x + .45, y1 + 1.25) : hit(x1, y - .45, x1 + 1.25, y + .45); };
+    for (let s = 0, m = Math.round(len / 2.4); s < m; s++) stool(x1 + .75, my - (m - 1) + 2 * s); stool(mx, y1 + .55, 1); // the last one is at the dining room end
     for (const k of len > 8.5 ? [.2, .5, .8] : [.25, .75]) { const y = y0 + len * k; rod(BLACK, mx, y, 6.3, mx, y, 8, .02); shape(1, new THREE.CylinderGeometry(.14, .6, .6, 24, 1, true), '#f1ede3', mx, y, 6.07, room, 0, .95); shape(1, new THREE.CylinderGeometry(.57, .57, .02, 24), '#fff3d2', mx, y, 5.84, room, 0, 1.2); } }
   for (const [x, y] of [[4, 2.5], [9, 2.5], [14, 2.5], [17.5, 7], [15.6, -2.5], [4, -7], [6.5, 8.5], [17.5, 11.5]]) can(x, y);
   oak = 1; coffeeBase(15.7, 12.55, 19.2, 13.9); coffeeBar(15.7, 19.2, 13.9); oak = 0; b('#fff', 7.6, -7.2, .01, 12.6, -5.3, .04, { mat: 'rug' });

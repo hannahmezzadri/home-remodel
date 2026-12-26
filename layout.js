@@ -98,7 +98,7 @@ export const stoveCounter = 2.7; // front edge of the counter on the stove wall:
 export const stoveWall = [['d', -9.8, -7.59], ['t', -7.59, -6.09], ['a', -6.09, -4.59], ['d', -4.59, -1.59], ['s', -1.59, -.84], ['v', 2.24, 3.24], ['m', 3.24, 4.84], ['d', 4.84, 6.35]]; // lower cabinets on the stove wall, back to front; the letters are explained in furniture.js
 export const addressSign = ['WELCOME']; // gold letters on the black sign by the front doors
 export const christmasTree = null; // for the holidays: { x: 30.1, y: 22.1, height: 7, width: 3.5 }, the front corner of the living room, in feet
-export const island = { x0: 6, y0: -3.9, x1: 10, y1: 5.1 }; // kitchen island countertop, stools on the right
+export const island = { x0: 6, y0: -3.9, x1: 10, y1: 5.1, knee: 1.25 }; // kitchen island countertop, stools on the right; knee: how far the counter runs past the cabinets at the dining room end, for a stool there
 export const microwaveCabinet = { x0: .26, x1: 1.65, y0: -9.75, y1: -7.75, sill: 3.13 }; // over the counter, right end of the stove wall
 export const mudBuiltIns = { x0: 32.42, x1: 38.68, y0: -9.3, y1: -7.8, rows: [[.2, 1.62], [1.7, 2.27], [2.35, 2.92]], top: 3, rail: 6, hooks: 8 }; // set into the recess in the mudroom's back wall; heights from the mudroom floor
 export const outside = { // back landing, front step, lot
@@ -125,7 +125,7 @@ export const yard = {
   // patio look from the inspiration photo: white pergola fixed to the back wall, wicker seating, lanterns (x along the back wall) and a few flower pots
   pool: { x0: -3.3, y0: -37, x1: 13.7, y1: -25, edge: 1, lip: .35, depth: 5.2 }, // idea: in-ground plunge pool, 10 by 15 ft of water; x0 to y1 are the outside of its 1 ft striped tile edge, which stands lip above the lawn. null removes it
   pergola: { x0: 19.8, x1: 31, y0: -20.8, y1: -10.2, posts: [[20.2, -19.6], [30.6, -19.6]], under: 7.4 }, lanterns: [7.67, 20.1, 24.5, 31.5],
-  seating: { sofa: [20.9, -14.5, 28.9, -11.9], leg: [20.9, -17.9, 23.5, -14.5], table: [24.7, -17.2, 27.2, -15.6] }, beds: [], pots: [[19.1, -19.5, .62, 'pink'], [30.6, -18.55, .62, 'white'], [30.3, -12.45, .62, 'orange'], [8.2, -12.4, .55, 'pink']], // flower pots: x, y, size, main color
+  seating: { sofa: [21.2, -14.5, 29.2, -11.9], table: [23.95, -17.2, 26.45, -15.6] }, beds: [], pots: [[19.1, -19.5, .62, 'pink'], [30.6, -18.55, .62, 'white'], [30.3, -12.45, .62, 'orange'], [8.2, -12.4, .55, 'pink']], // flower pots: x, y, size, main color
  
   // bushes on the neighbors' side of the fence: lilacs (tall, purple) among cherry laurels on the left side, only laurels along the back. Each run: from x, y to x, y; step is the spacing, lilac how often one comes up (0 for none)
   hedges: [{ from: [-13.6, -2.6], to: [-13.6, -48], step: 2.35, lilac: 3 }, { from: [-11.2, -48], to: [57.4, -48], step: 2.4, lilac: 0 }],
@@ -163,7 +163,7 @@ export const tour = [
   ['half', 'The half bath moves here, tucked into the back corner.'],
   ['mud', 'The mudroom is a few steps down, with no wall or door in between. Built-ins with a tall row for boots, two rows of shoes and jacket hooks sit flush in the back wall, there are low hooks for the kids across from them, and doors lead to the garage and backyard.'],
   ['trash', 'Outside the mudroom, the trash cans sit in a covered box beside the garage. The path carries on through a small gate to the street.'],
-  ['patio', 'The patio runs along the back of the house and on around the plunge pool, with a table for six, a BBQ, and an L-shaped couch under a white pergola. Your playset stays between the two maples, and the Green Giants stay where they are.'],
+  ['patio', 'The patio runs along the back of the house and on around the plunge pool, with a table for six, a BBQ, and a couch under a white pergola. Your playset stays between the two maples, and the Green Giants stay where they are.'],
   ['kitchen', 'The kitchen grows from about 160 to 390 sq ft and opens to the dining room and living room. A breakfast nook fills the back corner.'],
   ['pantry', 'A walk-in pantry opens off the kitchen, with shelves on two walls.'],
   ['dining', 'A 10 ft opening joins the dining room to the kitchen.'],
